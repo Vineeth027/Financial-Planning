@@ -1,0 +1,82 @@
+<template>
+    <lightning-card title="Your Generated Financial Plans" icon-name="standard:investment_account">
+        <div class="slds-p-around_medium slds-grid slds-gutters slds-wrap">
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_medium">
+                <template if:true={planOne}>
+                    <div class={cardClassOne}>
+                        <h2 class="slds-text-heading_medium slds-m-bottom_medium">{planOneName}</h2>
+                        <p class="slds-text-body_regular slds-m-bottom_small"><strong>Plan Type:</strong> {planOneType}</p>
+                        <p class="slds-text-body_regular slds-m-bottom_small"><strong>Expected Return:</strong> {planOneExpectedReturn}%</p>
+                        
+                        <h3 class="slds-text-heading_small slds-m-top_large slds-m-bottom_small">Allocation Details</h3>
+                        <div class="details-box slds-m-bottom_small">
+                            {planOneAllocations}
+                        </div>
+                        
+                        <h3 class="slds-text-heading_small slds-m-top_large slds-m-bottom_small">Explanation</h3>
+                        <p class="slds-text-body_regular explanation-text">
+                            {planOneExplanation}
+                        </p>
+
+                        <div class="slds-m-top_medium slds-align_absolute-center">
+                            <lightning-button
+                                label="Select this Plan"
+                                title="Select this Plan"
+                                variant="brand"
+                                onclick={handleSelect}
+                                data-id={planOneId}
+                                disabled={isPlanOneSelected}> </lightning-button>
+                        </div>
+                    </div>
+                </template>
+                <template if:true={wiredPlanOneResult.error}>
+                    <p>Error loading Plan One.</p>
+                </template>
+                <template if:false={planOne}>
+                    <div class="slds-align_absolute-center slds-p-vertical_large">
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <template if:true={planTwo}>
+                    <div class={cardClassTwo}>
+                        <h2 class="slds-text-heading_medium slds-m-bottom_medium">{planTwoName}</h2>
+                        <p class="slds-text-body_regular slds-m-bottom_small"><strong>Plan Type:</strong> {planTwoType}</p>
+                        <p class="slds-text-body_regular slds-m-bottom_small"><strong>Expected Return:</strong> {planTwoExpectedReturn}%</p>
+
+                        <h3 class="slds-text-heading_small slds-m-top_large slds-m-bottom_small">Allocation Details</h3>
+                        <div class="details-box slds-m-bottom_small">
+                            {planTwoAllocations}
+                        </div>
+
+                        <h3 class="slds-text-heading_small slds-m-top_large slds-m-bottom_small">Explanation</h3>
+                        <p class="slds-text-body_regular explanation-text">
+                            {planTwoExplanation}
+                        </p>
+                        
+                        <div class="slds-m-top_medium slds-align_absolute-center">
+                            <lightning-button
+                                label="Select this Plan"
+                                title="Select this Plan"
+                                variant="brand"
+                                onclick={handleSelect}
+                                data-id={planTwoId}
+                                disabled={isPlanTwoSelected}> </lightning-button>
+                        </div>
+                    </div>
+                </template>
+                <template if:true={wiredPlanTwoResult.error}>
+                    <p>Error loading Plan Two.</p>
+                </template>
+                <template if:false={planTwo}>
+                    <div class="slds-align_absolute-center slds-p-vertical_large">
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>
